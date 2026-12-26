@@ -212,7 +212,7 @@ export default function Home() {
               study computer science at GL Bajaj and graduate in 2027.
             </p>
             <div className="links" id="contact">
-              <a className="link" href="mailto:sidhantkumar0707@gmail.com">
+              <a className="link" href="mailto:buildwithsidhant@gmail.com">
                 Email me{" "}
                 <svg viewBox="0 0 18 18" aria-hidden="true">
                   <path d="M3 15 15 3M3 3h12v12" />

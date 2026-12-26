@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sidcore.in/sitemap.xml

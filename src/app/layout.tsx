@@ -1,12 +1,52 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const title = "Sidhant Kumar — Full-stack developer | Sidcore";
+const description =
+  "Explore Sidhant Kumar’s developer tools and simulations. Trace a click with CodeAutopsy, generate SQL test data with MockMorph and reroute a delivery in FleetSync.";
+const url = "https://sidcore.in/";
+const image = {
+  url: "/sidcore-share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Sidhant Kumar, full-stack developer, beside a miniature computer worktable",
+};
 
+export const viewport: Viewport = { themeColor: "#f3ede5" };
 export const metadata: Metadata = {
-  title: "Sidhant Kumar | Code • Build • Innovate",
-  description: "Portfolio of Sidhant Kumar, Software Development Engineer.",
+  metadataBase: new URL(url),
+  title,
+  description,
+  alternates: { canonical: url },
+  authors: [{ name: "Sidhant Kumar" }],
+  icons: { apple: "/apple-touch-icon.png" },
+  openGraph: {
+    title,
+    description,
+    url,
+    siteName: "Sidcore",
+    type: "profile",
+    firstName: "Sidhant",
+    lastName: "Kumar",
+    images: [image],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
+};
+
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url,
+  mainEntity: {
+    "@type": "Person",
+    name: "Sidhant Kumar",
+    jobTitle: "Full-stack developer",
+    url,
+    sameAs: [
+      "https://github.com/Sidhant0707",
+      "https://linkedin.com/in/sidhant07",
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -15,14 +55,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className={`${inter.className} bg-slate-950 text-slate-200 antialiased min-h-screen relative`}>
-        <div className="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-cyan-600/10 blur-[120px] pointer-events-none z-0" />
-        <div className="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/10 blur-[120px] pointer-events-none z-0" />
-        <div className="relative z-10">
-          {children}
-        </div>
-      </body>
+    <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/700Bold.woff"
+          as="font"
+          type="font/woff"
+          crossOrigin="anonymous"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
